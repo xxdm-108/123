@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>六年三班 · 丛明杰</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;500;700;900&display=swap">
+<style>
+  :root{
+    --cyan:#38e8ff; --violet:#8b5cff; --pink:#ff5cd0; --gold:#ffd76a;
+    --bg:#04060e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:#eaf2ff;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  /* ===== 背景层 ===== */
+  #bg{position:fixed;inset:0;z-index:0}
+  .glow{position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;z-index:0;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+  .glow.a{width:46vw;height:46vw;left:-10vw;top:-12vw;background:radial-gradient(circle,var(--violet),transparent 70%)}
+.glow.b{width:42vw;height:42vw;right:-12vw;bottom:-14vw;background:radial-gradient(circle,var(--cyan),transparent 70%);animation-delay:-6s}
+  .glow.c{width:30vw;height:30vw;right:18vw;top:6vw;background:radial-gradient(circle,var(--pink),transparent 70%);animation-delay:-3s;opacity:.35}
+  @keyframes drift{
+    0%{transform:translate(0,0) scale(1)}
+    100%{transform:translate(6vw,4vh) scale(1.15)}
+  }
+  .grid{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background-image:linear-gradient(rgba(120,170,255,.07) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(120,170,255,.07) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 75%);
+  }
+  .scanline{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.25;
+    background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(255,255,255,.03) 2px 4px)}
+
+  /* ===== 主面板 ===== */
+  .stage{position:relative;z-index:3;text-align:center;padding:6vw}
+.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    border:1px solid rgba(120,190,255,.18);border-radius:50%;z-index:-1;
+    animation:spin 26s linear infinite}
+  .ring.r1{width:min(78vw,620px);height:min(78vw,620px)}
+  .ring.r2{width:min(96vw,780px);height:min(96vw,780px);border-style:dashed;animation-duration:40s;animation-direction:reverse}
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+  .kicker{
+    display:inline-flex;align-items:center;gap:10px;letter-spacing:.35em;
+    font-size:clamp(12px,2.2vw,16px);color:#9fd6ff;text-transform:uppercase;
+    padding:10px 22px;border:1px solid rgba(120,190,255,.25);border-radius:999px;
+    background:rgba(20,40,80,.25);backdrop-filter:blur(8px);margin-bottom:34px;
+    opacity:0;animation:fadeUp .9s .2s forwards;
+  }
+  .kicker::before,.kicker::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+
+  h1{font-weight:900;line-height:1.15;letter-spacing:.04em}
+.line{display:block;opacity:0;animation:fadeUp 1s forwards}
+  .line.l1{font-size:clamp(26px,5.5vw,46px);color:#cfe6ff;letter-spacing:.5em;text-indent:.5em;animation-delay:.35s}
+  .line.l2{
+    font-size:clamp(52px,12vw,118px);margin:.1em 0;
+    background:linear-gradient(100deg,var(--cyan),var(--violet),var(--pink),var(--gold),var(--cyan));
+    background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:fadeUp 1s .55s, shimmer 6s linear infinite;
+    filter:drop-shadow(0 0 22px rgba(139,92,255,.55));
+  }
+  .line.l3{font-size:clamp(20px,4.5vw,38px);color:#e8f1ff;letter-spacing:.18em;animation-delay:.8s}
+  .line.l3 b{color:var(--gold);font-weight:700}
+  @keyframes shimmer{to{background-position:300% 0}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(26px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+
+  .tag{margin-top:38px;display:inline-block;font-size:clamp(12px,2vw,15px);color:#86a9d6;letter-spacing:.25em;opacity:0;animation:fadeUp 1s 1s forwards}
+.tag span{color:var(--cyan)}
+
+  /* 字符浮动 */
+  .ch{display:inline-block;animation:floaty 3.2s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  .corner{position:fixed;width:26px;height:26px;z-index:4;pointer-events:none;border-color:rgba(120,190,255,.4)}
+  .corner.tl{top:22px;left:22px;border-top:2px solid;border-left:2px solid}
+  .corner.tr{top:22px;right:22px;border-top:2px solid;border-right:2px solid}
+  .corner.bl{bottom:22px;left:22px;border-bottom:2px solid;border-left:2px solid}
+  .corner.br{bottom:22px;right:22px;border-bottom:2px solid;border-right:2px solid}
+</style>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
+  <div class="grid"></div><div class="scanline"></div>
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+
+  <main class="stage">
+    <div class="ring r1"></div><div class="ring r2"></div>
+<div class="kicker">CLASS · 六年三班</div>
+    <h1>
+      <span class="line l1">六年三班</span>
+      <span class="line l2" id="name"></span>
+      <span class="line l3">爱说滚木 <b>67</b></span>
+    </h1>
+    <div class="tag">✨ <span>AI</span> · 专属展示页 · 2026 ✨</div>
+  </main>
+
+<script>
+  // ===== 大名字逐字拆分 + 浮动 =====
+  const nameText = "丛明杰";
+  const nameEl = document.getElementById("name");
+  [...nameText].forEach((ch,i)=>{
+    const s=document.createElement("span");
+    s.className="ch"; s.textContent=ch;
+    s.style.animationDelay=(i*0.18)+"s";
+    nameEl.appendChild(s);
+  });
+
+  // ===== 神经网络粒子背景 =====
+  const cv=document.getElementById("bg"),ctx=cv.getContext("2d");
+  let W,H,pts=[];
+  const N=Math.min(90,Math.floor(innerWidth/16));
+  function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;init();}
+  function init(){
+    pts=Array.from({length:N},()=>({
+      x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,
+      r:Math.random()*1.8+.6
+    }));
+  }
+  const mouse={x:null,y:null};
+  addEventListener("pointermove",e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+  function step(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of pts){
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;
+      if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle="rgba(120,210,255,.8)";ctx.fill();
+    }
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
+        if(d<130){
+          ctx.strokeStyle=`rgba(120,170,255,${(1-d/130)*.25})`;
+          ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(step);
+  }
+  resize();addEventListener("resize",resize);step();
+</script>
+</body>
+</html>
